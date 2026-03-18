@@ -18,8 +18,8 @@ connectDB();
 app.use("/api/auth", authRoutes);
 app.use("/api", dashboardRoutes);
 app.get("/", (req, res) => {
-  res.send("Server is running 🚀");
+  res.send("Hello from Express on Vercel");
 });
-app.listen(5000, () => {
-  console.log("Server running");
-});
+// app.listen(5000, () => {
+//   console.log("Server running");
+// });
