@@ -1,5 +1,7 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
+
 
 const connectDB = require("./config/db");
 const authRoutes = require("./Routes/authRoutes");
@@ -15,7 +17,9 @@ connectDB();
 
 app.use("/api/auth", authRoutes);
 app.use("/api", dashboardRoutes);
-
+app.get("/", (req, res) => {
+  res.send("Server is running 🚀");
+});
 app.listen(5000, () => {
   console.log("Server running");
 });
